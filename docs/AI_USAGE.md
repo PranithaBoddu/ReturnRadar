@@ -6,6 +6,14 @@ This document records development activities, decisions, and notes related to th
 ## Development Log
 - **2026-12-16**: Initialized project structure with React frontend (Vite + Tailwind v4) and Express backend (ES modules). Created directory scaffolding, installed dependencies, and configured health endpoint.
 
+### Phase 2 authentication
+
+Code-Zero implemented MongoDB startup checks and cookie-based authentication under `/api/auth`. Following the developer's review, Code-Zero separated database connection, routes, controllers, middleware, the User model and token handling into the existing backend folders. Startup still waits for MongoDB and User index initialization before listening.
+
+Registration hashes the password once with bcrypt. The API and schema share a trimmed 2–50 character name rule. Startup validates `JWT_EXPIRES_IN` and uses the same lifetime for the JWT and HttpOnly cookie. The refactor retained origin checks, rate limiting and sanitized errors.
+
+The developer independently confirmed MongoDB Atlas connectivity and reported nine of nine authentication checks passing with curl in Windows CMD before the refactor. Code-Zero added isolated regression coverage and ran the backend suite and whitespace check. See [Testing](TESTING.md) for scope and results.
+
 ## Code0 Workflow Notes
 - Follows planned-development workflow: plan → approve → build → verify
 - Uses `code0_task_start` and `code0_task_complete` for each discrete task

@@ -1,3 +1,51 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 @import "tailwindcss" source(none);
 @source "./**/*.jsx";
 @source "../main.jsx";
+
+@theme {
+  --color-primary: #4F46E5;
+  --font-sans: Inter, system-ui, sans-serif;
+}
+
+@layer base {
+  body { background: #F8FAFC; color: #0F172A; }
+  button, a { cursor: pointer; transition: color .15s, background-color .15s; }
+  button:disabled { cursor: wait; opacity: .7; }
+  a { @apply font-semibold text-primary hover:text-indigo-800; }
+  :is(button, a):focus-visible { @apply rounded-lg outline-2 outline-offset-2 outline-primary; }
+}
+
+@layer components {
+  .dashboard-panel {
+    @apply min-w-0 rounded-2xl border border-slate-200 bg-white p-4 text-sm shadow-sm sm:p-5;
+  }
+  .dashboard-panel h2 { @apply text-base font-semibold tracking-tight; }
+  .product-input {
+    @apply block w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm focus:border-primary focus:outline-2 focus:outline-indigo-100 aria-invalid:border-red-600;
+  }
+  .product-actions button {
+    @apply flex w-full items-center gap-2 rounded-lg p-2 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .product-actions svg { @apply size-4; }
+  .primary {
+    @apply flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 font-semibold text-white shadow-sm hover:bg-indigo-700;
+  }
+  .panel {
+    @apply space-y-4 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm;
+  }
+  .panel h2 { @apply text-xl font-semibold wrap-anywhere; }
+  .panel p { @apply max-w-prose text-slate-600; }
+  .radar {
+    @apply relative mx-auto grid aspect-square place-items-center rounded-full border border-white/25;
+    width: min(30vw, 42vh, 22rem);
+    background: repeating-radial-gradient(circle, transparent 0 30px, #ffffff26 31px 32px);
+  }
+  .badge {
+    @apply absolute flex items-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-slate-900 shadow-lg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

@@ -94,6 +94,27 @@ Use `search` for a case-insensitive name or platform substring. Combine `categor
 
 Tests check invalid input and IDs (400), missing sessions (401), hostile origins (403), and missing or non-owned products (404).
 
+## Phase 4C dashboard and in-app reminders
+
+Run from the repository root in PowerShell.
+
+```powershell
+node --test client/dashboard.test.js
+npm.cmd --prefix client run build
+git diff --check
+```
+
+All nine calculation tests passed. They cover empty accounts, spending in paise, platform grouping, returned products, unavailable policies, expiry boundaries, event order, reminder identity, user isolation, recent history and Kolkata time.
+
+Windows returned EPERM when Vite tried to write its temporary configuration. The production build passed in memory using the project configuration and Vite 7.3.8 with file output disabled. This check does not create a deployable directory.
+
+### Browser checks still pending
+
+1. Start with an empty account. Add a purchase and compare the totals, chart, recent row and deadlines with My Products. Repeat with mixed-case platform names and zero spending.
+2. Filter My Products, edit a purchase, mark it returned and delete it. Check the bell and unfiltered dashboard after each change.
+3. Check both policies on one product, View All, keyboard access, mobile layout, outside click and Escape. Mark one alert and then all alerts read. Reload and switch accounts to check isolation.
+4. Verify refresh on focus and Kolkata midnight. Check retry after a failed request and confirm new urgency milestones appear unread.
+
 ## Future Testing (later phases)
 - Extend backend API coverage to notifications and the dashboard
 - Frontend: Vitest + React Testing Library for component and hook tests

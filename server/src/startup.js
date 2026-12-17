@@ -19,7 +19,7 @@ export function readConfig(env) {
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid PORT')
   if (!/^mongodb(\+srv)?:\/\/.+/.test(uri)) throw new Error('Invalid MONGODB_URI')
   if (!secret || secret.trim().length < 32) throw new Error('Invalid JWT_SECRET')
-  const url = new URL(env.CLIENT_URL || (production ? '' : 'http://localhost:5173'))
+  const url = new URL(env.CLIENT_URL || (production ? env.RENDER_EXTERNAL_URL : 'http://localhost:5173'))
   if (!['http:', 'https:'].includes(url.protocol) || (production && url.protocol !== 'https:') ||
       url.username || url.password || url.pathname !== '/' || url.search || url.hash) {
     throw new Error('Invalid CLIENT_URL')

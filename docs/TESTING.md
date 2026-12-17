@@ -74,8 +74,28 @@ When omitted, `JWT_EXPIRES_IN` defaults to 24 hours. Use a positive whole number
 
 The developer confirmed MongoDB Atlas connectivity and reported **9 of 9 authentication checks passed** using curl in Windows CMD. Individual case results were not provided. The isolated refactor run did not repeat these live checks.
 
+## Phase 3 product management
+
+Run the same two commands above from the repository root. The Phase 3 run passed 17 tests (10 existing and 7 new), with no failures or skips. The whitespace check passed.
+
+`server/test/product.test.js` uses Node's mock clock, signed test cookies, Supertest and an in-memory Product subclass. It exercises Mongoose validation and deadline hooks without connecting to Atlas. MongoDB persistence, indexes and simultaneous writes are outside this suite.
+
+| Route | Expected behavior |
+| --- | --- |
+| POST `/api/products` | 201 with the authenticated user's product |
+| GET `/api/products` | 200 with the user's filtered and sorted products |
+| GET or PATCH `/api/products/:id` | 200 with the current or updated product |
+| DELETE `/api/products/:id` | 200 with the removed product |
+| PATCH `/api/products/:id/return` | 200 with the original return timestamp preserved on retries |
+
+Send purchase dates as `YYYY-MM-DD`. Calendar dates use UTC midnight for storage and Asia/Kolkata for today's date. Tests cover midnight, leap years, month ends, status boundaries, edits and zero periods. Returned products retain stored dates but have null countdowns and nearest deadline, with statuses Returned and No Warranty.
+
+Use `search` for a case-insensitive name or platform substring. Combine `category`, `platform`, `returnStatus` and `warrantyStatus` for exact filters (platform ignores case). Use `sort=purchasePrice` or `sort=purchaseDate` with an optional leading minus for descending order. Default is `-purchaseDate`. Use `sort=nearestDeadline` for the earliest active date including today, with unavailable dates last.
+
+Tests check invalid input and IDs (400), missing sessions (401), hostile origins (403), and missing or non-owned products (404).
+
 ## Future Testing (later phases)
-- Extend backend API coverage to products, notifications and the dashboard
+- Extend backend API coverage to notifications and the dashboard
 - Frontend: Vitest + React Testing Library for component and hook tests
 - End-to-end: Playwright for critical user flows
 

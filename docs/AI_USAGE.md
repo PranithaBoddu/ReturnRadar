@@ -22,7 +22,15 @@ Using the developer's approved approach on `feature/product-management`, Code-Ze
 
 Code-Zero assisted with the authenticated product collection, dashboard summaries, Recharts spending chart, upcoming deadlines, recent purchases and notification bell. The existing product dialog handles actions across pages. Totals use integer paise and exclude returns. Only read event IDs persist under an account-specific browser storage key.
 
-The assistant added deterministic Node tests and verified production compilation in memory. Windows denied the standard Vite temporary file write. Phase 4C browser interactions and live API behavior still need manual verification. No dependency or backend changes were made for this phase.
+The assistant added deterministic Node tests and verified production compilation in memory. Windows denied the standard Vite temporary file write. No dependency or backend changes were made for this phase.
+
+## Profile and spending chart refinements
+
+Code-Zero moved the account name, email and Logout action from both sidebars into a dropdown opened by the profile avatar. The confirmation dialog reuses the existing logout handler and disables its buttons while the request is in progress.
+
+The developer spotted a tooltip covering the spending total. The chart now shows the active platform, amount and percentage in the centre of the donut and restores the total when no platform is active. The developer confirmed in the browser that the overlap was gone.
+
+The developer also confirmed manual browser checks of authentication, the dashboard, product management, notifications, the profile dropdown and logout confirmation. See [Testing](TESTING.md) for the historical results and regression checklist.
 
 ## Code0 Workflow Notes
 - Follows planned-development workflow: plan → approve → build → verify

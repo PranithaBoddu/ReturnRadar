@@ -108,7 +108,13 @@ All nine calculation tests passed. They cover empty accounts, spending in paise,
 
 Windows returned EPERM when Vite tried to write its temporary configuration. The production build passed in memory using the project configuration and Vite 7.3.8 with file output disabled. This check does not create a deployable directory.
 
-### Browser checks still pending
+### Developer-confirmed browser verification
+
+The developer manually verified authentication, the dashboard, product management, notifications, the profile dropdown and logout confirmation. The developer also confirmed that the spending chart no longer shows a tooltip over the total.
+
+### Browser regression checklist
+
+Use these scenarios for repeat checks. The developer reported results by feature, without a separate result for each scenario.
 
 1. Start with an empty account. Add a purchase and compare the totals, chart, recent row and deadlines with My Products. Repeat with mixed-case platform names and zero spending.
 2. Filter My Products, edit a purchase, mark it returned and delete it. Check the bell and unfiltered dashboard after each change.

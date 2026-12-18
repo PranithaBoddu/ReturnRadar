@@ -3,6 +3,15 @@ export const categories = ['Electronics', 'Fashion', 'Home & Kitchen', 'Applianc
 export const platforms = ['Amazon', 'Flipkart', 'Myntra', 'Ajio', 'Meesho', 'Croma',
   'Reliance Digital', 'Offline Store', 'Other']
 
+export function platformOptions(stores) {
+  const options = new Map()
+  for (const name of [...platforms, ...stores]) {
+    const key = name.toLowerCase()
+    if (!options.has(key)) options.set(key, name)
+  }
+  return [...options.values()]
+}
+
 const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' })
 export const price = value => currency.format(value)
 export const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })

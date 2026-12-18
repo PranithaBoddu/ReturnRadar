@@ -2,6 +2,18 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { dashboard, money, greeting, nextMidnight } from './src/utils/dashboardUtils.js'
 import { notifications, saveRead, loadRead } from './src/utils/notificationUtils.js'
+import { platformOptions, platforms } from './src/utils/products.js'
+
+test('platform filters keep suggested capitalization and ignore case duplicates', () => {
+  const options = platformOptions(['amazon', 'AMAZON', 'Amazon', 'reliance digital'])
+  assert.deepEqual(options, platforms)
+  assert.deepEqual(options.filter(name => name.toLowerCase() === 'amazon'), ['Amazon'])
+})
+
+test('platform filters keep distinct custom stores and their first spelling', () => {
+  const options = platformOptions(['ShopLocal', 'shoplocal', 'My Market', 'SHOPLOCAL'])
+  assert.deepEqual(options, [...platforms, 'ShopLocal', 'My Market'])
+})
 
 function item(id, returns = null, warranty = null) {
   return {

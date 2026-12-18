@@ -141,10 +141,12 @@ All product routes require a signed-in session. For example, `GET /api/products?
 
 ## Tests and build
 
+Build first so the backend suite runs the production SPA asset test. It skips that test when `client/dist/index.html` is missing.
+
 ```sh
+npm --prefix client run build
 npm --prefix server test
 node --test client/dashboard.test.js
-npm --prefix client run build
 ```
 
 The pre-deployment test run passed **21 backend tests and 9 frontend tests**. The backend suite covers authentication, ownership, product operations, deadline boundaries and production routing. The frontend suite checks dashboard calculations and reminder logic. API tests use isolated storage, so they do not require Atlas credentials.

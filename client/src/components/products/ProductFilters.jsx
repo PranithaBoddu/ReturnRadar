@@ -1,5 +1,5 @@
 import { Search } from 'lucide-react'
-import { categories, platforms } from '../../utils/products'
+import { categories, platformOptions } from '../../utils/products'
 
 const deadlines = ['Expiring Soon', 'Expires Today', 'Expired']
 const sorts = {
@@ -27,7 +27,7 @@ export default function ProductFilters({ filters, setFilters, stores, clear }) {
         disabled={!Object.values(filters).some(Boolean)} onClick={clear}>Clear filters</button>
       {[
         ['category', 'All categories', categories],
-        ['platform', 'All platforms', [...new Set([...platforms, ...stores])]],
+        ['platform', 'All platforms', platformOptions(stores)],
         ['returnStatus', 'Return status', ['Safe', ...deadlines, 'Returned', 'Non-returnable']],
         ['warrantyStatus', 'Warranty status', ['Active', ...deadlines, 'No Warranty']],
       ].map(([key, label, options]) => (
